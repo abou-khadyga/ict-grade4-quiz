@@ -1236,8 +1236,8 @@ async function leaderboardScreen(examId){
     const mks = ex.sections.reduce((a,s)=>a+s.marks,0);
     head.innerHTML = `<b>${esc(ex.title)}</b><br><span class="lbunit">${ar(mks)} درجة · ${ar(itemsOf(ex).length)} سؤالًا</span>`;
     const clean = (rows||[]).filter(r=>!BLOCKED_IDS.includes(r.id)).slice(0,20);
-    if(!clean.length){ panel.style.display="none"; pod.style.display="block"; pod.innerHTML=""; box.innerHTML=""; note.innerHTML=zero(); return; }
-    panel.style.display=""; pod.style.display=""; note.innerHTML = "أعلى 20 نتيجة · والاسم اللي الطالب بيكتبه هو اللي بيظهر هنا.";
+    if(!clean.length){ panel.style.display="none"; pod.style.display="block"; pod.style.minHeight="0"; pod.innerHTML=""; box.innerHTML=""; note.innerHTML=zero(); return; }
+    panel.style.display=""; pod.style.display=""; pod.style.minHeight=""; note.innerHTML = "أعلى 20 نتيجة · والاسم اللي الطالب بيكتبه هو اللي بيظهر هنا.";
     const top = clean.slice(0,3);
     pod.innerHTML = [0,1,2].filter(k=>top[k]).map(k=>`
       <div class="pod p${k+1}">
@@ -1263,8 +1263,8 @@ async function leaderboardScreen(examId){
       const o = byName.get(key); o.score += Number(r.score)||0; o.max += Number(r.max)||0; o.n++;
     });
     const list = [...byName.values()].sort((a,b)=> b.score-a.score || b.n-a.n);
-    if(!list.length){ panel.style.display="none"; pod.style.display="block"; pod.innerHTML=""; box.innerHTML=""; note.innerHTML=zero(); return; }
-    panel.style.display=""; pod.style.display=""; note.innerHTML = "مجموع الدرجات لكل طالب في كل الاختبارات اللي حلّها · أعلى 20.";
+    if(!list.length){ panel.style.display="none"; pod.style.display="block"; pod.style.minHeight="0"; pod.innerHTML=""; box.innerHTML=""; note.innerHTML=zero(); return; }
+    panel.style.display=""; pod.style.display=""; pod.style.minHeight=""; note.innerHTML = "مجموع الدرجات لكل طالب في كل الاختبارات اللي حلّها · أعلى 20.";
     const top = list.slice(0,3);
     pod.innerHTML = [0,1,2].filter(k=>top[k]).map(k=>`
       <div class="pod p${k+1}">
